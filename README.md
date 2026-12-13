@@ -1,9 +1,28 @@
 # CineTela
 
-App de cinema completo: o cliente escolhe filme, sessão e assentos, pede lanchonete e paga; o gerente cuida do
-próprio cinema; o administrador tem controle total.
+Da escolha da sessão ao pagamento, o CineTela reúne a compra de ingressos e o pedido da lanchonete. Se duas pessoas tentarem reservar o mesmo assento, o PostgreSQL impede a venda em duplicidade.
 
-## Descrição
+[Explorar como visitante](https://jcsvg.github.io/cinetela/) · A demonstração usa dados fixos. Para entrar e finalizar uma compra, execute o projeto localmente.
+
+| Filmes em cartaz | Sessões por cinema |
+| :---: | :---: |
+| ![Filmes em cartaz](capturas/home.jpg) | ![Sessões por cinema](capturas/filme.jpg) |
+
+| Escolha de assentos | Lanchonete e resumo do pedido |
+| :---: | :---: |
+| ![Escolha de assentos](capturas/assentos.jpg) | ![Lanchonete e resumo do pedido](capturas/lanchonete.jpg) |
+
+## Ferramentas usadas
+
+| Ferramenta | Uso no projeto |
+| --- | --- |
+| React, TypeScript e Tailwind CSS | Telas de compra e áreas de gestão do cinema. |
+| Vite | Servidor de desenvolvimento e encaminhamento das requisições para a API. |
+| PHP 8.4 e PDO | Cálculo dos preços e gravação de ingressos e pedidos. |
+| PostgreSQL 18 | Transações e restrição de um ingresso por assento em cada sessão. |
+| Docker Compose | Inicialização do banco, da API e da interface. |
+
+## Como a compra funciona
 
 Cada parte roda no seu container, e o `docker-compose.yml` liga as três:
 
@@ -59,27 +78,3 @@ cartão de teste `4111 1111 1111 1111`, validade `12/35`, código `123` (nenhum 
   de alterar `01-schema.sql` ou `02-seed.sql`, porque o Postgres só os executa com o banco vazio.
 - Porta 5173 ou 8000 em uso: feche o que a usa, ou mude o número à esquerda do `:` em `ports` no
   `docker-compose.yml`.
-
-## Imagens (visão de visitante, sem entrar)
-
-**Em cartaz:** os filmes, com busca por título e filtro de gênero.
-
-![Em cartaz](capturas/home.jpg)
-
-**Página do filme:** sinopse e as sessões de cada cinema, com horário, sala, formato e preço.
-
-![Página do filme](capturas/filme.jpg)
-
-**Escolha de assentos:** o mapa da sala, com os lugares já vendidos apagados.
-
-![Escolha de assentos](capturas/assentos.jpg)
-
-**Lanchonete:** o que cada cinema vende, com o resumo da compra ao lado.
-
-![Lanchonete](capturas/lanchonete.jpg)
-
-## Demonstração no GitHub Pages
-
-O endereço do GitHub Pages deste repositório mostra o app **como visitante**, sem servidor: o front lê dados fixos
-(`frontend/public/demo/dados.json`) no lugar da API. Entrar e comprar só funcionam rodando o projeto como descrito
-acima.
