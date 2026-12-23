@@ -68,3 +68,13 @@ const paraInput = new Intl.DateTimeFormat('sv-SE', {
 export function paraInputLocal(iso: string): string {
   return paraInput.format(new Date(iso)).replace(' ', 'T')
 }
+
+/** Separa sessões já ordenadas por horário em um grupo por dia, no mesmo fuso em que a hora é exibida. */
+export function agruparPorDia<T extends { iniciaEm: string }>(sessoes: T[]): { dia: string; sessoes: T[] }[] {
+  const grupos = new Map<string, T[]>()
+  for (const s of sessoes) {
+    const dia = formatarDia(s.iniciaEm)
+    grupos.set(dia, [...(grupos.get(dia) ?? []), s])
+  }
+  return Array.from(grupos, ([dia, doDia]) => ({ dia, sessoes: doDia }))
+}
