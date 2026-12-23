@@ -23,7 +23,7 @@ export default function HorariosPorCinema({ grupos }: Props) {
             <div className="mt-3 flex flex-wrap gap-x-5 gap-y-3">
               {agruparPorDia(exibicoes).map(({ dia, sessoes }) => (
                 <div key={dia}>
-                  <h4 className="font-letreiro text-sm font-bold text-zinc-300 first-letter:uppercase">{dia}</h4>
+                  <h4 className="text-sm font-semibold text-zinc-300 first-letter:uppercase">{dia}</h4>
                   <ul className="mt-2 flex flex-wrap gap-2">
                     {sessoes.map((e) => {
                       const esgotada = e.assentosLivres === 0
@@ -32,17 +32,20 @@ export default function HorariosPorCinema({ grupos }: Props) {
                           <Link
                             to={`/sessoes/${e.id}/assentos`}
                             aria-disabled={esgotada}
-                            className={`flex flex-col items-center px-5 py-2 text-center transition ${
+                            className={`flex flex-col items-center rounded-lg border px-3 py-1.5 text-center transition ${
                               esgotada
-                                ? 'pointer-events-none bg-zinc-800 text-zinc-500'
-                                : 'bilhete hover:-translate-y-0.5 hover:brightness-105'
+                                ? 'pointer-events-none border-zinc-800 text-zinc-600'
+                                : 'border-zinc-600 text-white hover:border-marca-500 hover:bg-marca-600/20'
                             }`}
                           >
-                            <span className="font-letreiro text-2xl leading-tight font-extrabold">{formatarHora(e.iniciaEm)}</span>
-                            <span className="text-[11px] font-medium">
-                              {e.sala}, {e.formato}, {e.idioma}
+                            <span className="text-lg leading-tight font-bold">{formatarHora(e.iniciaEm)}</span>
+                            {/* formato e idioma em etiquetas, como nas grades das redes de cinema */}
+                            <span className="flex gap-1 text-[10px] font-bold uppercase">
+                              <span className="rounded-sm bg-zinc-800 px-1 text-zinc-300">{e.formato}</span>
+                              <span className="rounded-sm bg-zinc-800 px-1 text-zinc-300">{e.idioma}</span>
                             </span>
-                            <span className="text-[11px]">
+                            <span className="text-[11px] text-zinc-400">{e.sala}</span>
+                            <span className="text-[11px] text-zinc-500">
                               {esgotada
                                 ? 'Esgotada'
                                 : e.assentosLivres < 10

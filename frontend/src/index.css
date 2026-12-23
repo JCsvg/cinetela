@@ -1,162 +1,48 @@
 @import "tailwindcss";
-@import "@fontsource/limelight/latin-400.css";
-@import "@fontsource/big-shoulders/latin-700.css";
-@import "@fontsource/big-shoulders/latin-800.css";
-@import "@fontsource/karla/latin-400.css";
-@import "@fontsource/karla/latin-500.css";
-@import "@fontsource/karla/latin-700.css";
 
-/* Cinema de rua: veludo vinho, letreiro de caixa de luz com lâmpadas, bilhete destacável.
-   As escalas zinc e marca são redefinidas aqui, então todas as telas herdam o tema. */
+/* Cor da marca (vermelho de cortina de cinema): vira bg-marca-600, text-marca-400 etc.
+   Os valores apontam para as cores do próprio Tailwind. */
 @theme {
-  --font-sans: "Karla", sans-serif;
-  --font-letreiro: "Big Shoulders", sans-serif;
-  --font-marca: "Limelight", serif;
-
-  --color-zinc-50: #fdf8fa;
-  --color-zinc-100: #f8eef3;
-  --color-zinc-200: #efdfe8;
-  --color-zinc-300: #e3cbd8;
-  --color-zinc-400: #cdabbf;
-  --color-zinc-500: #b38ca3;
-  --color-zinc-600: #85536f;
-  --color-zinc-700: #673653;
-  --color-zinc-800: #4a1f39;
-  --color-zinc-900: #321025;
-  --color-zinc-950: #220918;
-
-  --color-marca-300: #ffb3b8;
-  --color-marca-400: #ff8f96;
-  --color-marca-500: #f2495c;
-  --color-marca-600: #d11f3a;
-  --color-marca-700: #ad1530;
-  --color-ouro: #ffcf4d;
-  --color-luz: #fbfaf2;
-  --color-nanquim: #1d0f17;
-
-  --radius-sm: 1px;
-  --radius-md: 2px;
-  --radius-lg: 2px;
-  --radius-xl: 3px;
-  --radius-2xl: 4px;
+  --color-marca-300: var(--color-red-300);
+  --color-marca-400: var(--color-red-400);
+  --color-marca-500: var(--color-red-500);
+  --color-marca-600: var(--color-red-600);
+  --color-marca-700: var(--color-red-700);
+  --color-ouro: var(--color-amber-400);
 }
 
-@layer base {
-  body {
-    /* dobras da cortina */
-    background: repeating-linear-gradient(90deg, #ffffff00 0, #ffffff09 34px, #00000000 68px, #00000030 92px, #ffffff00 120px)
-      var(--color-zinc-950);
-    color: var(--color-zinc-100);
-  }
-  h1,
-  h2,
-  h3 {
-    font-family: var(--font-letreiro);
-    font-weight: 800;
-    text-transform: uppercase;
-    letter-spacing: 0.015em;
-  }
+body {
+  background-color: var(--color-zinc-950);
+  color: var(--color-zinc-100);
 }
 
-@layer components {
-  /* sanefa: a barra franzida acima do palco */
-  .sanefa {
-    height: 14px;
-    background: radial-gradient(circle at 50% 0, var(--color-marca-700) 0 13px, transparent 14px) 0 0 / 28px 14px repeat-x;
-  }
+:root { color-scheme: dark; }
+.botao-tema::before { content: "☀"; }
 
-  /* lâmpadas em volta do letreiro */
-  .lampadas {
-    --bulbo: radial-gradient(circle, #fff6cf 0 2.5px, var(--color-ouro) 3.5px, #ffcf4d33 6px, transparent 7px);
-    padding: 16px;
-    background:
-      var(--bulbo) 0 0 / 26px 16px repeat-x,
-      var(--bulbo) 0 100% / 26px 16px repeat-x,
-      var(--bulbo) 0 0 / 16px 26px repeat-y,
-      var(--bulbo) 100% 0 / 16px 26px repeat-y,
-      var(--color-marca-700);
-    animation: piscar 1.2s steps(2) infinite;
-  }
-  @keyframes piscar {
-    to {
-      background-position:
-        26px 0,
-        -26px 100%,
-        0 -26px,
-        100% 26px,
-        0 0;
-    }
-  }
-
-  /* caixa de luz com trilhos para letras encaixadas */
-  .caixa-de-luz {
-    background: repeating-linear-gradient(180deg, transparent 0 47px, #1d0f1726 47px 49px) var(--color-luz);
-    color: var(--color-nanquim);
-    box-shadow: inset 0 0 28px #c9b98a66;
-  }
-
-  /* bilhete destacável, com o picote dos dois lados */
-  .bilhete {
-    background: radial-gradient(circle at 0 50%, transparent 7px, #f6c4c9 7.5px) left / 51% 100% no-repeat,
-      radial-gradient(circle at 100% 50%, transparent 7px, #f6c4c9 7.5px) right / 51% 100% no-repeat;
-    color: var(--color-nanquim);
-  }
-
-  /* papel de bilhete: os utilitários claros viram tinta escura aqui dentro */
-  .canhoto {
-    --color-white: #1d0f17;
-    --color-zinc-100: #1d0f17;
-    --color-zinc-200: #2e1022;
-    --color-zinc-300: #3d1a2e;
-    --color-zinc-400: #5f3a4f;
-    --color-zinc-500: #6d4a5d;
-    --color-zinc-700: #8a4058;
-    --color-zinc-800: #a8566a;
-    --color-zinc-900: #f6c4c9;
-    --color-ouro: #8f0f27;
-    background: #f6c4c9;
-    color: #1d0f17;
-  }
-  /* poltrona vista de cima: encosto arredondado e dois braços */
-  .poltrona {
-    border-radius: 45% 45% 3px 3px / 55% 55% 3px 3px;
-    border-width: 0;
-    box-shadow:
-      inset 3px -7px 0 -2px #0000004d,
-      inset -3px -7px 0 -2px #0000004d;
-  }
+/* Tema claro: a mesma tela, com a escala zinc invertida. */
+:root[data-theme="light"] {
+  color-scheme: light;
+  --color-white: #18181b;
+  --color-zinc-100: #18181b;
+  --color-zinc-200: #27272a;
+  --color-zinc-300: #3f3f46;
+  --color-zinc-400: #52525b;
+  --color-zinc-500: #63636b;
+  --color-zinc-600: #a1a1aa;
+  --color-zinc-700: #d4d4d8;
+  --color-zinc-800: #e4e4e7;
+  --color-zinc-900: #ffffff;
+  --color-zinc-950: #f4f4f5;
+  --color-red-200: #991b1b;
+  --color-red-300: #b91c1c;
+  --color-red-400: #b91c1c;
+  --color-red-950: #fee2e2;
+  --color-emerald-300: #065f46;
+  --color-emerald-900: #d1fae5;
 }
-
-/* dentro do papel, o botão vermelho continua com letra branca */
-.canhoto .bg-marca-600 {
-  --color-white: #fff;
-}
-
-meter {
-  height: 14px;
-  background: var(--color-zinc-800);
-  border: 0;
-}
-meter::-webkit-meter-bar {
-  background: var(--color-zinc-800);
-  border: 0;
-  height: 14px;
-}
-meter::-webkit-meter-optimum-value {
-  background: var(--color-ouro);
-}
-meter::-moz-meter-bar {
-  background: var(--color-ouro);
-}
-input[type="range"] {
-  accent-color: var(--color-ouro);
-}
-:focus-visible {
-  outline: 2px solid var(--color-ouro);
-  outline-offset: 2px;
-}
-@media (prefers-reduced-motion: reduce) {
-  .lampadas {
-    animation: none;
-  }
-}
+[data-theme="light"] .botao-tema::before { content: "☾"; }
+[data-theme="light"] .text-ouro { color: #92400e; }
+/* sobre vermelho, selo de classificação e pôster escurecido a letra continua branca */
+[data-theme="light"] :is(.bg-marca-600, .bg-marca-700, span[title], .from-black\/90) { --color-white: #fff; }
+/* sobre amarelo a letra continua escura */
+[data-theme="light"] :is(.bg-ouro, .bg-amber-500) { --color-zinc-900: #18181b; }

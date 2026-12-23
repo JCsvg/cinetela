@@ -49,24 +49,28 @@ export default function Home() {
   return (
     <div className="flex flex-col gap-8">
       {semFiltro && filmeDestaque !== undefined && (
-        <section className="lampadas" aria-label="Filme em destaque">
-          <img src={urlImagem(filmeDestaque.fundo)} alt="" className="h-44 w-full object-cover sm:h-72" />
-          <div className="caixa-de-luz flex flex-col items-center gap-3 px-4 py-5 text-center sm:px-10">
-            <h1 className="text-5xl leading-none sm:text-8xl">{filmeDestaque.titulo}</h1>
-            <p className="flex items-center gap-3 font-letreiro text-xl font-bold uppercase">
+        <section className="relative isolate overflow-hidden rounded-2xl">
+          <img src={urlImagem(filmeDestaque.fundo)} alt="" className="absolute inset-0 -z-10 size-full object-cover" />
+          <div className="absolute inset-0 -z-10 bg-gradient-to-r from-zinc-950 via-zinc-950/70 to-transparent" />
+          <div className="flex min-h-80 max-w-xl flex-col justify-end gap-3 p-6 sm:p-10">
+            <p className="text-sm font-semibold tracking-widest text-ouro uppercase">Em destaque</p>
+            <h1 className="text-4xl font-extrabold tracking-tight text-white sm:text-5xl">{filmeDestaque.titulo}</h1>
+            <p className="flex items-center gap-3 text-sm text-zinc-300">
               <ClassificacaoBadge valor={filmeDestaque.classificacao} />
-              {filmeDestaque.genero}, {formatarDuracao(filmeDestaque.duracaoMin)}
+              {filmeDestaque.genero} · {formatarDuracao(filmeDestaque.duracaoMin)}
             </p>
-            <p className="max-w-2xl">{filmeDestaque.sinopse}</p>
-            <Link to={`/filmes/${filmeDestaque.id}`} className={botao}>
-              Ver sessões
-            </Link>
+            <p className="line-clamp-3 text-zinc-300">{filmeDestaque.sinopse}</p>
+            <div>
+              <Link to={`/filmes/${filmeDestaque.id}`} className={botao}>
+                Ver sessões
+              </Link>
+            </div>
           </div>
         </section>
       )}
 
       <section className="flex flex-col gap-4">
-        <h2 className="text-4xl text-white">{todos ? 'Todos os filmes' : 'Em cartaz'}</h2>
+        <h2 className="text-2xl font-bold text-white">{todos ? 'Todos os filmes' : 'Em cartaz'}</h2>
         {/* key: quando a busca muda por fora, o campo recomeça com o valor novo */}
         <CampoBusca key={busca} valorInicial={busca} aoBuscar={(termo) => mudarFiltro({ busca: termo, pagina: '' })} />
 
@@ -75,7 +79,7 @@ export default function Home() {
             type="button"
             aria-pressed={genero === ''}
             onClick={() => mudarFiltro({ genero: '', pagina: '' })}
-            className={`px-3 py-1 text-sm font-medium transition ${genero === '' ? 'bg-luz text-nanquim' : 'bg-zinc-800 text-zinc-300 hover:bg-zinc-700'}`}
+            className={`rounded-full px-3 py-1 text-sm transition ${genero === '' ? 'bg-marca-600 text-white' : 'bg-zinc-800 text-zinc-300 hover:bg-zinc-700'}`}
           >
             Todos os gêneros
           </button>
@@ -86,7 +90,7 @@ export default function Home() {
                 type="button"
                 aria-pressed={genero === g}
                 onClick={() => mudarFiltro({ genero: g, pagina: '' })}
-                className={`px-3 py-1 text-sm font-medium transition ${genero === g ? 'bg-luz text-nanquim' : 'bg-zinc-800 text-zinc-300 hover:bg-zinc-700'}`}
+                className={`rounded-full px-3 py-1 text-sm transition ${genero === g ? 'bg-marca-600 text-white' : 'bg-zinc-800 text-zinc-300 hover:bg-zinc-700'}`}
               >
                 {g}
               </button>
