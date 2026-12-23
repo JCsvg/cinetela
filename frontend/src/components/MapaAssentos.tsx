@@ -19,8 +19,8 @@ export default function MapaAssentos({ fileiras, assentosPorFileira, ocupados, e
       <div className="mx-auto w-fit min-w-full">
         {/* A tela */}
         <div className="mx-auto mb-8 w-4/5 max-w-xl">
-          <div className="h-2 rounded-t-[50%] bg-gradient-to-b from-zinc-200 to-zinc-600 shadow-[0_8px_30px_rgba(255,255,255,0.25)]" />
-          <p className="mt-2 text-center text-xs tracking-[0.4em] text-zinc-500 uppercase">Tela</p>
+          <div className="h-3 bg-luz shadow-[0_10px_40px_#fbfaf2aa] [clip-path:polygon(0_100%,4%_20%,50%_0,96%_20%,100%_100%,50%_55%)]" />
+          <p className="mt-2 text-center font-letreiro text-lg text-zinc-400">Tela</p>
         </div>
 
         <div className="flex flex-col items-center gap-1.5" role="group" aria-label="Mapa de assentos">
@@ -32,10 +32,10 @@ export default function MapaAssentos({ fileiras, assentosPorFileira, ocupados, e
                 const ocupado = ocupados.includes(codigo)
                 const escolhido = escolhidos.some((e) => e.fileira === fileira && e.numero === numero)
                 const cor = ocupado
-                  ? 'cursor-not-allowed border-zinc-800 bg-zinc-900 text-zinc-700'
+                  ? 'cursor-not-allowed bg-zinc-800 text-zinc-600 opacity-60'
                   : escolhido
-                    ? 'border-marca-400 bg-marca-600 text-white shadow shadow-marca-600/40'
-                    : 'border-zinc-600 bg-zinc-700 text-zinc-300 hover:bg-zinc-500'
+                    ? 'bg-ouro text-nanquim'
+                    : 'bg-marca-700 text-white hover:bg-marca-500'
                 return (
                   <span key={numero} className={`flex ${numero === meio ? 'mr-4' : ''}`}>
                     <button
@@ -44,7 +44,7 @@ export default function MapaAssentos({ fileiras, assentosPorFileira, ocupados, e
                       aria-pressed={escolhido}
                       aria-label={`Assento ${codigo}, ${ocupado ? 'ocupado' : escolhido ? 'escolhido' : 'livre'}`}
                       onClick={() => aoAlternar({ fileira, numero })}
-                      className={`size-7 rounded-t-lg border text-[10px] font-medium transition sm:size-8 sm:text-xs ${cor}`}
+                      className={`poltrona size-7 text-[10px] font-bold transition sm:size-8 sm:text-xs ${cor}`}
                     >
                       {numero}
                     </button>
@@ -58,13 +58,13 @@ export default function MapaAssentos({ fileiras, assentosPorFileira, ocupados, e
 
         <ul className="mt-8 flex flex-wrap justify-center gap-x-6 gap-y-2 text-sm text-zinc-400">
           <li className="flex items-center gap-2">
-            <span className="size-4 rounded-t border border-zinc-600 bg-zinc-700" /> Livre
+            <span className="size-4 poltrona bg-marca-700" /> Livre
           </li>
           <li className="flex items-center gap-2">
-            <span className="size-4 rounded-t border border-marca-400 bg-marca-600" /> Escolhido
+            <span className="size-4 poltrona bg-ouro" /> Escolhido
           </li>
           <li className="flex items-center gap-2">
-            <span className="size-4 rounded-t border border-zinc-800 bg-zinc-900" /> Ocupado
+            <span className="size-4 poltrona bg-zinc-800 opacity-60" /> Ocupado
           </li>
         </ul>
       </div>

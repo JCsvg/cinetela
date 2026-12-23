@@ -23,10 +23,7 @@ export default function Confirmacao() {
   return (
     <div className="mx-auto flex max-w-3xl flex-col gap-6">
       <div className="text-center">
-        <p className="text-5xl" aria-hidden="true">
-          🎟️
-        </p>
-        <h1 className="mt-2 text-3xl font-bold text-white">Compra confirmada!</h1>
+        <h1 className="text-5xl text-white">Compra confirmada!</h1>
         <p className="text-zinc-400">Apresente o código abaixo na entrada da sala e na lanchonete.</p>
       </div>
       <IngressoVirtual pedido={estado.dados} />

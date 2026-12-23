@@ -41,7 +41,7 @@ export default function SalaDemo() {
     d.exibicoes[0]!
   return (
     <div className="grid gap-5">
-      <h1 className="text-3xl font-bold">Cinema interativo</h1>
+      <h1 className="text-5xl">Cinema interativo</h1>
       <select
         className={entrada}
         aria-label="Sessão"
@@ -232,13 +232,13 @@ function Sala({
           Disputar poltrona
         </button>
       </div>
-      <p role="status" className="text-ouro">
+      <p role="status" className="caixa-de-luz px-4 py-3 font-medium">
         {msg ||
           'Demonstração local. Cada cliente paga separadamente. Os dados ficam neste navegador.'}
       </p>
       <div className="grid gap-5 lg:grid-cols-2">
         <div className={cartao}>
-          <h2 className="text-lg font-bold">{filme.titulo}</h2>
+          <h2 className="mb-2 text-3xl">{filme.titulo}</h2>
           <Vista
             lugar={lugar}
             n={n}
@@ -272,9 +272,9 @@ function Sala({
               Sugerir lugares
             </button>
           </div>
-          <p className="mt-4">Tela</p>
+          <p className="mt-4 text-center font-letreiro text-lg">Tela</p>
           <div
-            className="mt-1 grid gap-1 border-t-2 border-ouro pt-4"
+            className="mt-1 grid gap-1 border-t-4 border-luz pt-4 shadow-[inset_0_14px_18px_-14px_#fbfaf2]"
             style={{ gridTemplateColumns: 'repeat(' + n + ',minmax(0,1fr))' }}
           >
             {todos.map((l) => (
@@ -289,7 +289,7 @@ function Sala({
                       : [...selecao, l].slice(-8),
                   )
                 }
-                className="rounded-t-lg bg-zinc-700 py-2 text-[10px] aria-pressed:bg-marca-600 disabled:bg-zinc-900 disabled:text-zinc-500"
+                className="poltrona bg-marca-700 py-2 text-[10px] font-bold text-white aria-pressed:bg-ouro aria-pressed:text-nanquim disabled:bg-zinc-800 disabled:text-zinc-500"
               >
                 {l}
               </button>
@@ -298,7 +298,7 @@ function Sala({
         </div>
         <div className="flex flex-col gap-4">
           <div className={cartao + ' grid gap-3'}>
-            <h2 className="font-bold">Bilheteria · {cliente}</h2>
+            <h2 className="text-2xl">Bilheteria de {cliente}</h2>
             {reserva ? (
               <>
                 <p>
@@ -365,7 +365,7 @@ function Sala({
             )}
           </div>
           {pagos.map((p) => (
-            <div key={p.id} className={cartao + ' grid gap-3'}>
+            <div key={p.id} className="canhoto grid gap-3 border-x-8 border-dotted border-zinc-950 p-5">
               <b>
                 {p.cliente} · {p.lugares.join(', ')} · {p.id} · {p.situacao}
               </b>
@@ -429,7 +429,7 @@ function Sala({
             </div>
           ))}
           <div className={cartao + ' grid gap-3'}>
-            <h2>Portaria · funcionário</h2>
+            <h2 className="text-2xl">Portaria, funcionário</h2>
             {qr && <img src={qr} alt="QR do ingresso" />}
             <input
               className={entrada}
@@ -447,15 +447,15 @@ function Sala({
         </div>
       </div>
       <section className={cartao + ' grid gap-3'}>
-        <h2 className="font-bold">
-          Gestão da sessão · {vendidos} de {todos.length} lugares ocupados
+        <h2 className="text-2xl">
+          Gestão da sessão: {vendidos} de {todos.length} lugares ocupados
         </h2>
         <meter value={vendidos} max={todos.length} className="w-full" />
         <p>
           Receita simulada {moeda(pagos.reduce((v, p) => v + p.valor, 0))} ·
           Lanches vendidos {pagos.filter((p) => p.produto).length}
         </p>
-        <h2>Programação sugerida · 12h às 24h</h2>
+        <h2 className="mt-2 text-2xl">Programação sugerida, das 12h às 24h</h2>
         <div className="flex flex-wrap gap-4">
           <label>
             Salas{' '}
@@ -499,15 +499,21 @@ function Sala({
             </label>
           ))}
         </details>
-        {programar(
-          d.filmes.map((f) => ({ ...f, demanda: pesos[f.id] ?? 5 })),
-          salas,
-          pausa,
-        ).map((a) => (
-          <p key={a.sala + '-' + a.inicio}>
-            Sala {a.sala} · {hora(a.inicio)} a {hora(a.fim)} · {a.titulo}
-          </p>
-        ))}
+        <ol className="caixa-de-luz grid gap-x-8 px-5 py-2 sm:grid-cols-2">
+          {programar(
+            d.filmes.map((f) => ({ ...f, demanda: pesos[f.id] ?? 5 })),
+            salas,
+            pausa,
+          ).map((a) => (
+            <li key={a.sala + '-' + a.inicio} className="flex min-h-[49px] flex-wrap items-center gap-x-3 font-letreiro text-lg font-bold uppercase">
+              <span className="tabular-nums">
+                {hora(a.inicio)} a {hora(a.fim)}
+              </span>
+              <span className="order-last w-full text-xl font-extrabold sm:order-none sm:w-auto sm:flex-1">{a.titulo}</span>
+              <span className="ml-auto shrink-0">Sala {a.sala}</span>
+            </li>
+          ))}
+        </ol>
         <button
           className={btn}
           onClick={() => {

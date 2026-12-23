@@ -13,7 +13,7 @@ export default function IngressoVirtual({ pedido }: Props) {
 
   return (
     <article
-      className={`flex overflow-hidden rounded-2xl border bg-zinc-900 ${cancelado ? 'border-zinc-800 opacity-60' : 'border-zinc-700'}`}
+      className={`canhoto flex overflow-hidden border-x-8 border-dotted border-zinc-950 ${cancelado ? 'opacity-60' : ''}`}
     >
       <img src={urlImagem(pedido.filme.poster)} alt="" className="hidden w-32 object-cover sm:block" />
       <div className="flex-1 p-5">
@@ -21,11 +21,11 @@ export default function IngressoVirtual({ pedido }: Props) {
           <div>
             <h3 className="text-xl font-bold text-white">{pedido.filme.titulo}</h3>
             <p className="text-sm text-zinc-400">
-              {pedido.cinema} · {pedido.sala}
+              {pedido.cinema}, {pedido.sala}
             </p>
           </div>
           <span
-            className={`rounded-full px-3 py-1 text-xs font-bold uppercase ${cancelado ? 'bg-zinc-800 text-zinc-400' : 'bg-emerald-900 text-emerald-300'}`}
+            className={`-rotate-6 border-2 px-3 py-1 font-letreiro text-lg font-extrabold uppercase ${cancelado ? 'text-zinc-500' : 'text-ouro'}`}
           >
             {cancelado ? 'Cancelado' : 'Pago'}
           </span>

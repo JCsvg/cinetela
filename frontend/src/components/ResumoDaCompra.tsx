@@ -1,5 +1,4 @@
 import { codigoDoAssento, totalGeral, totalIngressos, totalLanchonete, type Compra } from '../compra/reducer'
-import { cartao } from '../utils/estilos'
 import { formatarDia, formatarHora, formatarMoeda } from '../utils/formatar'
 import { urlImagem } from '../utils/imagem'
 
@@ -17,14 +16,14 @@ export default function ResumoDaCompra({ compra, children }: Props) {
   }
 
   return (
-    <aside className={`${cartao} flex flex-col gap-4 lg:sticky lg:top-24`} aria-label="Resumo da compra">
+    <aside className="canhoto flex flex-col gap-4 border-y-4 border-dotted border-zinc-950 p-5 lg:sticky lg:top-24" aria-label="Resumo da compra">
       <div className="flex gap-3">
         <img src={urlImagem(e.filme.poster)} alt="" className="h-24 w-16 rounded object-cover" />
         <div className="min-w-0">
           <h2 className="font-bold text-white">{e.filme.titulo}</h2>
           <p className="text-sm text-zinc-400">{e.cinema.nome}</p>
           <p className="text-sm text-zinc-400">
-            {e.sala.nome} · {e.formato} · {e.idioma}
+            {e.sala.nome}, {e.formato}, {e.idioma}
           </p>
           <p className="text-sm text-zinc-300">
             {formatarDia(e.iniciaEm)}, {formatarHora(e.iniciaEm)}

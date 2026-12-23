@@ -28,17 +28,17 @@ export default function HorariosPorCinema({ grupos }: Props) {
                     <Link
                       to={`/sessoes/${e.id}/assentos`}
                       aria-disabled={esgotada}
-                      className={`flex flex-col items-center rounded-lg border px-3 py-1.5 text-center transition ${
+                      className={`flex flex-col items-center px-5 py-2 text-center transition ${
                         esgotada
-                          ? 'pointer-events-none border-zinc-800 text-zinc-600'
-                          : 'border-zinc-600 text-white hover:border-marca-500 hover:bg-marca-600/20'
+                          ? 'pointer-events-none bg-zinc-800 text-zinc-500'
+                          : 'bilhete hover:-translate-y-0.5 hover:brightness-105'
                       }`}
                     >
-                      <span className="text-lg leading-tight font-bold">{formatarHora(e.iniciaEm)}</span>
-                      <span className="text-[11px] text-zinc-400">
-                        {e.sala} · {e.formato} · {e.idioma}
+                      <span className="font-letreiro text-2xl leading-tight font-extrabold">{formatarHora(e.iniciaEm)}</span>
+                      <span className="text-[11px] font-medium">
+                        {e.sala}, {e.formato}, {e.idioma}
                       </span>
-                      <span className="text-[11px] text-zinc-500">
+                      <span className="text-[11px]">
                         {esgotada
                           ? 'Esgotada'
                           : e.assentosLivres < 10
