@@ -32,7 +32,7 @@ type ExibicaoDemo = {
   ocupados: string[]
 }
 
-type Dados = {
+export type Dados = {
   filmes: FilmeDemo[]
   cinemas: Cinema[]
   produtos: Record<string, Produto[]>
@@ -41,7 +41,7 @@ type Dados = {
 
 let carregados: Promise<Dados> | null = null
 
-function dados(): Promise<Dados> {
+export function dados(): Promise<Dados> {
   carregados ??= fetch(`${import.meta.env.BASE_URL}demo/dados.json`).then((r) => r.json() as Promise<Dados>)
   return carregados
 }
@@ -59,7 +59,7 @@ function dataEm(dias: number): string {
   return new Date(Date.UTC(ano, mes - 1, dia + dias)).toISOString().slice(0, 10)
 }
 
-function inicioDe(e: ExibicaoDemo): string {
+export function inicioDe(e: ExibicaoDemo): string {
   return `${dataEm(e.dia)}T${e.hora}:00-03:00`
 }
 

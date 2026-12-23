@@ -1,3 +1,4 @@
+import { MODO_DEMO } from '../demo/api'
 import { useCallback } from 'react'
 import { Link, useNavigate, useParams } from 'react-router'
 import { ErroApi } from '../api/cliente'
@@ -95,6 +96,7 @@ export default function Assentos() {
         </div>
 
         <ResumoDaCompra compra={atual}>
+          {MODO_DEMO && <Link className={botao} to={`/experiencia?sessao=${exibicao.id}&lugares=${atual.ingressos.map(codigoDoAssento).join(",")}`}>Vista 3D e compra simulada</Link>}
           <button
             type="button"
             disabled={atual.ingressos.length === 0 || jaComecou}

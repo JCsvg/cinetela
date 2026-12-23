@@ -2,7 +2,11 @@
 
 Da escolha da sessão ao pagamento, o CineTela reúne a compra de ingressos e o pedido da lanchonete. Se duas pessoas tentarem reservar o mesmo assento, o PostgreSQL impede a venda em duplicidade.
 
-[Explorar como visitante](https://jcsvg.github.io/cinetela/) · A demonstração usa dados fixos. Para entrar e finalizar uma compra, execute o projeto localmente.
+[**Experimentar a bilheteria**](https://jcsvg.github.io/cinetela/experiencia) · [Ver filmes](https://jcsvg.github.io/cinetela/)
+
+[![Vista da poltrona e reservas de grupo](capturas/experiencia.png)](https://jcsvg.github.io/cinetela/experiencia)
+
+A simulação do Pages compartilha reservas de 90 segundos entre abas do mesmo navegador. O convite abre a sessão escolhida. Pagamentos, validação de ingresso, avaliações e programação são locais. Execute a API e o PostgreSQL para testar a compra autenticada.
 
 | Filmes em cartaz | Sessões por cinema |
 | :---: | :---: |

@@ -21,7 +21,7 @@ export default function Layout() {
     <div className="flex min-h-screen flex-col">
       {MODO_DEMO && (
         <p className="bg-ouro px-4 py-1.5 text-center text-sm font-medium text-zinc-900">
-          Demonstração com dados fixos: dá para navegar e escolher assentos. Para entrar e comprar, rode o projeto localmente.
+          Dados de demonstração · <Link to="/experiencia" className="font-bold underline">Experimentar sala 3D, bilheteria e gestão</Link>
         </p>
       )}
       <header className="sticky top-0 z-20 border-b border-zinc-800 bg-zinc-950/90 backdrop-blur">

@@ -1,3 +1,5 @@
+import SalaDemo from './demo/SalaDemo'
+import { MODO_DEMO } from './demo/api'
 import { Route, Routes } from 'react-router'
 import RotaProtegida from './auth/RotaProtegida'
 import Layout from './components/Layout'
@@ -29,6 +31,7 @@ export default function App() {
       {/* Rota sem path: só a moldura. As filhas aparecem no <Outlet /> do Layout */}
       <Route element={<Layout />}>
         <Route index element={<Home />} />
+        {MODO_DEMO && <Route path="experiencia" element={<SalaDemo />} />}
         <Route path="filmes/:id" element={<FilmeDetalhe />} />
         <Route path="login" element={<Login />} />
         <Route path="cadastro" element={<Cadastro />} />
